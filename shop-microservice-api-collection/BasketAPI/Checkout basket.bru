@@ -1,0 +1,35 @@
+meta {
+  name: Checkout basket
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{basket_url}}/basket/checkout
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "userName": "Pavle",
+    "customerId": "58c49479-ec65-4de2-86e7-033c546291aa",
+    "firstName": "Pavle",
+    "lastName": "Gasic",
+    "emailAddress": "pavle@gmail.com",
+    "addressLine": "29.novembra",
+    "country": "Serbia",
+    "state": "Aleksandrovac",
+    "zipCode": "37230",
+    "cardName": "pavle",
+    "cardNumber": "1111222233334444",
+    "expiration": "10/29",
+    "cvc": "635",
+    "paymentMethod": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

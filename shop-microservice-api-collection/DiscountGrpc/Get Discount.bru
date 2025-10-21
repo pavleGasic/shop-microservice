@@ -1,0 +1,23 @@
+meta {
+  name: Get Discount
+  type: grpc
+  seq: 1
+}
+
+grpc {
+  url: grpc://localhost:6002
+  method: /discount.DiscountProtoService/getDiscount
+  body: grpc
+  protoPath: ../services/java/discount/src/main/proto/discount.proto
+  auth: inherit
+  methodType: unary
+}
+
+body:grpc {
+  name: message 1
+  content: '''
+    {
+        "productName": "IPhone X"
+    }
+  '''
+}

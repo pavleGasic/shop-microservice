@@ -1,0 +1,16 @@
+meta {
+  name: Delete Order
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{order_url}}/order/9bb37d2b-3798-4269-abd2-0f65f68a2c10
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

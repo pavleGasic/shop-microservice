@@ -1,0 +1,16 @@
+meta {
+  name: Get Product By Id
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{catalog_url}}/product/0199f42c-1448-4f85-b560-2bba34fceac1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,63 @@
+meta {
+  name: Create Order
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{order_url}}/order
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "Order": {
+      "CustomerId": "58c49479-ec65-4de2-86e7-033c546291aa",
+      "OrderName": "O3",
+      "ShippingAddress": {
+        "FirstName": "Pavle",
+        "LastName": "Gasic",
+        "EmailAddress": "pavle.gasic@gmail.com",
+        "AddressLine": "10. avgust 43/8",
+        "Country": "Serbia",
+        "State": "Aleksandrovac",
+        "ZipCode": "37230"
+      },
+      "BillingAddress": {
+        "FirstName": "Pavle",
+        "LastName": "Gasic",
+        "EmailAddress": "pavle.gasic@gmail.com",
+        "AddressLine": "10. avgust 43/8",
+        "Country": "Serbia",
+        "State": "Aleksandrovac",
+        "ZipCode": "37230"
+      },
+      "Payment": {
+        "CardName": "Card 1",
+        "CardNumber": "1111222233334444",
+        "Expiration": "11/26",
+        "Cvc": "111",
+        "PatmentMethod": 1
+      },
+      "Status": 2,
+      "OrderItems": [
+        {
+          "ProductId": "5334c996-8457-4cf0-815c-ed2b77c4ff61",
+          "Quantity": 2,
+          "Price": 450
+        },
+        {
+          "ProductId": "6ec1297b-ec0a-4aa1-be25-6726e3b51a27",
+          "Quantity": 1,
+          "Price": 650
+        }
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

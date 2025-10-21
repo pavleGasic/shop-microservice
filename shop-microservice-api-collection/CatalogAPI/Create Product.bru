@@ -1,0 +1,26 @@
+meta {
+  name: Create Product
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{catalog_url}}/product
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "Name": "Product 1",
+    "Categories": ["c1"],
+    "Description": "Decs 4",
+    "ImageFile": "ImageFile 4",
+    "Price": 300
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

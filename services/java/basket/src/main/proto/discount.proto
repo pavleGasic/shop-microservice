@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package discount;
+
+option java_multiple_files=true;
+option java_package="com.shop.grpc";
+option java_outer_classname="DiscountProto";
+
+service DiscountProtoService {
+  rpc getDiscount(GetDiscountRequest) returns (CouponModel);
+  rpc createDiscount(CreateDiscountRequest) returns (CouponModel);
+  rpc updateDiscount(UpdateDiscountRequest) returns (CouponModel);
+  rpc deleteDiscount(DeleteDiscountRequest) returns (DeleteDiscountResponse);
+}
+
+message GetDiscountRequest {
+  string productName = 1;
+}
+
+message CouponModel {
+  int32 id = 1;
+  string productName = 2;
+  string description = 3;
+  int32 amount = 4;
+}
+
+message CreateDiscountRequest {
+  CouponModel coupon = 1;
+}
+
+message UpdateDiscountRequest {
+  CouponModel coupon = 1;
+}
+
+message DeleteDiscountRequest {
+  string productName = 1;
+}
+
+message DeleteDiscountResponse{
+  bool success = 1;
+}

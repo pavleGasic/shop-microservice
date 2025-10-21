@@ -1,0 +1,81 @@
+﻿@page
+@model Shopping.Web.Pages.ProductListModel
+@{
+    ViewData["Title"] = "Product";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 col-sm-3">
+            <div class="card bg-light mb-3">
+                <div class="card-header bg-primary text-white text-uppercase"><i class="fa fa-list"></i> Categories</div>
+                <ul class="list-group category_block">
+
+                    @foreach (var category in Model.CategoryList)
+                    {
+                        <li class="list-group-item @(Model.SelectedCategory == category ? "active" : "")">
+                            <a asp-page="ProductList"
+                               asp-route-categoryName="@category"
+                               asp-route-pageNumber="1">
+                                @category
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="row">
+
+                @foreach (var product in Model.ProductList)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <partial name="_ProductItemPartial" model="@product" />
+                    </div>
+                }
+
+                <div class="col-12">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   asp-page="ProductList"
+                                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                                   asp-route-categoryName="@Model.SelectedCategory">
+                                    Previous
+                                </a>
+                            </li>
+
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                                    <a class="page-link"
+                                       asp-page="ProductList"
+                                       asp-route-pageNumber="@i"
+                                       asp-route-categoryName="@Model.SelectedCategory">
+                                        @i
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   asp-page="ProductList"
+                                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                                   asp-route-categoryName="@Model.SelectedCategory">
+                                    Next
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+

@@ -1,0 +1,21 @@
+meta {
+  name: Get Orders
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{order_url}}/orders?PageIndex=1&PageSize=2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  PageIndex: 1
+  PageSize: 2
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

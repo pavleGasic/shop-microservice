@@ -1,0 +1,38 @@
+meta {
+  name: Store basket
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{basket_url}}/basket
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "userName": "Pavle",
+    "items": [
+      {
+        "quantity": 2,
+        "color": "Red",
+        "price": 500,
+        "productId": "0199f42c-1448-4f85-b560-2bba34fceac1",
+        "productName": "IPhone X"
+      },
+      {
+        "quantity": 1,
+        "color": "Red",
+        "price": 500,
+        "productId": "0199f464-fe46-4507-9d3d-2b5c07a8b92a",
+        "productName": "New Product 4"
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

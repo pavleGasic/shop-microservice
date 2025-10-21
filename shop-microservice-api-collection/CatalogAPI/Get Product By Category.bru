@@ -1,0 +1,16 @@
+meta {
+  name: Get Product By Category
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{catalog_url}}/products/category/c2
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

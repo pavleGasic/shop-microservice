@@ -1,0 +1,27 @@
+meta {
+  name: Update Product
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{catalog_url}}/product
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "Id": "0199f464-fe46-4507-9d3d-2b5c07a8b92a",
+    "Name": "New Product 4",
+    "Categories": ["c2"],
+    "Description": "Decs 4",
+    "ImageFile": "ImageFile 4",
+    "Price": 300
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
